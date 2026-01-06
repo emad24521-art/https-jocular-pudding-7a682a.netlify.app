@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية الصيدلة - ACU Exams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #991b1b;
+            --dark-green: #7f1d1d;
+            --bg-color: #f8fafc;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--primary-green);
+        }
+
+        header img { width: 100px; }
+
+        .search-wrapper { max-width: 500px; margin: 20px auto; padding: 0 15px; }
+        #searchInput {
+            width: 100%; padding: 12px 20px; border-radius: 30px;
+            border: 2px solid #ddd; outline: none; transition: 0.3s;
+        }
+        #searchInput:focus { border-color: var(--primary-green); }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .subject-card {
+            background: white;
+            padding: 30px 15px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #eee;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* Modal Style (النافذة المنبثقة) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-content h2 { color: var(--primary-green); margin-bottom: 20px; }
+
+        .exam-link {
+            display: block;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .exam-link:hover {
+            background: #e2e8f0;
+            color: var(--primary-green);
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            color: #ef4444;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center; color: #94a3b8; padding: 20px;
+            position: fixed; bottom: 0; width: 100%; background: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <header>
+    <div class="logo-container">
+        <img src="https://acu.edu.eg/images/acu-logo.png" alt="ACU Logo" id="collegeLogo">
+    </div>
+    <h1>كلية الصيدلة</h1>
+    <h3>جامعة الأهرام الكندية</h3>
+</header>
+
+<div class="search-wrapper">
+    <input type="text" id="searchInput" placeholder="ابحث عن مادة..." onkeyup="searchFilter()">
+</div>
+
+<div class="container" id="subjectsContainer">
+    <div class="subject-card" onclick="openExams('organic', [
+        {name: 'Quiz 1', url: 'https://gemini.google.com/share/ffd7d52733b0'},
+        {name: 'Quiz2', url: 'https://gemini.google.com/share/6c022e396327'},
+        {name: 'Quiz3', url: 'https://gemini.google.com/share/b4525b31d316'},
+        {name: 'Quiz4', url: 'https://forms.gle/w3zhwmjfExEb28uL7'},
+        {name: 'Quiz5.6', url: 'https://forms.gle/722kEUk3CaAZQFvw7'},
+        {name: 'Quiz7', url: 'https://forms.gle/bKn95wDfcBX2v49U8'},
+        {name: 'Quiz8', url: 'https://forms.office.com/r/Vf1bDxCPPu'},
+        {name: 'Quiz9', url: 'https://forms.office.com/r/0ya9Zv4ALe'},
+        {name: 'Quiz10', url: 'https://forms.office.com/r/ssmAACSA2p'},
+    ])">Organic</div>
+
+    <div class="subject-card" onclick="openExams('Medicinal plant', [
+        {name: 'Ch 1', url: 'https://gemini.google.com/share/6d93bbaa544a'},
+        {name: 'Ch 2', url: 'https://gemini.google.com/share/bfc56bfe3c82'},
+        {name: 'Ch 3', url: 'https://gemini.google.com/share/6b909ce387fc'},
+        {name: 'Lec 5', url: 'https://gemini.google.com/share/d22ac5dc320b'},
+        {name: 'Lec 6', url: 'https://gemini.google.com/share/c30dda8c995f'},
+        {name: 'Lec 7', url: 'https://gemini.google.com/share/b2385d0a3f68'},
+        {name: 'Lec 8', url: 'https://gemini.google.com/share/c9381441bca0'},
+        {name: 'Lec 9', url: 'https://gemini.google.com/share/e8358affa307'},
+        {name: 'Lec 10', url: 'https://gemini.google.com/share/9d954b45ab12'},
+    ])">Medicinal plant</div>
+
+    <div class="subject-card" onclick="openExams('soon', [
+        {name: 'Midterm', url: 'LINK_HERE'},
+        {name: 'Final Exam', url: 'LINK_HERE'}
+    ])">sooooon</div>
+</div>
+
+<div id="examModal" class="modal">
+    <div class="modal-content">
+        <h2 id="subjectTitle">اسم المادة</h2>
+        <div id="examsList">
+            </div>
+        <div class="close-btn" onclick="closeModal()">إغلاق</div>
+    </div>
+</div>
+
+<footer>© 2026 Faculty of Pharmacy – ACU</footer>
+
+<script>
+    // وظيفة فتح النافذة وعرض الامتحانات
+    function openExams(subjectName, exams) {
+        document.getElementById('subjectTitle').innerText = subjectName;
+        const list = document.getElementById('examsList');
+        list.innerHTML = ''; // مسح القائمة القديمة
+
+        exams.forEach(exam => {
+            const a = document.createElement('a');
+            a.href = exam.url;
+            a.target = "_blank";
+            a.className = 'exam-link';
+            a.innerText = exam.name;
+            list.appendChild(a);
+        });
+
+        document.getElementById('examModal').style.display = 'flex';
+    }
+
+    // وظيفة إغلاق النافذة
+    function closeModal() {
+        document.getElementById('examModal').style.display = 'none';
+    }
+
+    // إغلاق النافذة عند الضغط خارجها
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('examModal')) {
+            closeModal();
+        }
+    }
+
+    // وظيفة البحث
+    function searchFilter() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('subject-card');
+        for (let card of cards) {
+            card.style.display = card.innerText.toLowerCase().includes(input) ? "block" : "none";
+        }
+    }
+</script>
+
+</body>
+</html>
